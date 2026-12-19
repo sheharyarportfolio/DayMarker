@@ -1,15 +1,21 @@
 # DAYMARK
 
-Habit and goal tracker. Vite + React + TypeScript + Tailwind. Data is saved in the browser (localStorage).
+Habit and goal tracker. Vite + React + TypeScript + Tailwind, packaged as a desktop app with Electron.
 
-## Run
+## Where your data lives
+In the desktop app, data is saved in `daymark-data.json` inside the app's private data folder
+(Windows: `%APPDATA%`, in a folder named after the app). The previous save is kept as
+`daymark-data.backup.json`. There is no server, no database and no password.
+In a normal browser (`npm run dev`) it falls back to localStorage.
+
+## Run in development
 ```
 npm install
-npm run dev
+npm run electron:dev
 ```
-Open the address it prints (usually http://localhost:5173).
 
-## Build
+## Build the Windows installer
 ```
-npm run build
+npm run dist:win
 ```
+The installer is created in the `release` folder.

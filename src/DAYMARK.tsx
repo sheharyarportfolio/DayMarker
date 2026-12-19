@@ -532,9 +532,22 @@ const DAYMARKApp = ({ initialTrackers }: { initialTrackers: Tracker[] }) => {
 // Loads saved data first, then shows the app.
 export const DAYMARKDesktopAndMobileApp = () => {
   const [initialTrackers, setInitialTrackers] = useState<Tracker[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    loadTrackers().then((saved) => setInitialTrackers(saved ?? initial));
+    loadTrackers()
+      .then((saved) => setInitialTrackers(saved ?? initial))
+      .catch((e) => setError(String(e?.message ?? e)));
   }, []);
+  if (error)
+    return (
+      <div className="grid min-h-screen place-items-center bg-[#f6f8f5] p-6">
+        <div className={baseCard + " max-w-md"}>
+          <h2 className="font-bold">Couldn't load your data</h2>
+          <p className="mt-2 break-words text-sm text-[#6d796f]">{error}</p>
+          <p className="mt-3 text-xs text-[#89938b]">Close DAYMARK and open it again. If this keeps happening, your data file is in the app data folder (daymark-data.json, with a .backup copy next to it).</p>
+        </div>
+      </div>
+    );
   if (!initialTrackers)
     return <div className="grid min-h-screen place-items-center bg-[#f6f8f5] text-sm text-[#89938b]">Loading…</div>;
   return <DAYMARKApp initialTrackers={initialTrackers} />;
